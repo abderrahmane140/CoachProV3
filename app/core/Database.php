@@ -22,7 +22,6 @@ class Database {
                 ]
             );
         }
-        echo "connected";
         return self::$instance;
     }
 }

@@ -25,7 +25,7 @@
       Login to your account
     </h2>
 
-    <form action="/CoachProV2/public/index.php?action=login" method="POST" class="space-y-6">
+    <form action="/CoachProV3/login" method="POST" class="space-y-6">
       
       <!-- Email -->
       <div>

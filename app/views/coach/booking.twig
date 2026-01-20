@@ -1,0 +1,83 @@
+{% include 'layout/coach_header.twig' %}
+
+<div class="flex-1 bg-gray-900 px-6 py-8">
+    <h1 class="text-3xl font-bold text-white">Booking</h1>
+
+    <div class="overflow-x-auto mt-6">
+        <table class="min-w-full border border-gray-700 bg-gray-800 rounded-lg">
+            <thead class="bg-gray-700 text-gray-200">
+                <tr>
+                    <th class="px-4 py-3 text-left">#</th>
+                    <th class="px-4 py-3 text-left">Athlete</th>
+                    <th class="px-4 py-3 text-left">Date</th>
+                    <th class="px-4 py-3 text-left">Start time</th>
+                    <th class="px-4 py-3 text-left">End time</th>
+                    <th class="px-4 py-3 text-left">Status</th>
+                    <th class="px-4 py-3 text-left">Created At</th>
+                    <th class="px-4 py-3 text-left">Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="text-gray-300">
+                {% if result is not empty %}
+                    {% for booking in result %}
+                        <tr class="border-t border-gray-700 hover:bg-gray-700/50 transition">
+                            <td class="px-4 py-3">{{ loop.index }}</td>
+                            <td class="px-4 py-3">{{ booking.athlete_name }}</td>
+                            <td class="px-4 py-3">{{ booking.date_avb }}</td>
+                            <td class="px-4 py-3">{{ booking.start_time }}</td>
+                            <td class="px-4 py-3">{{ booking.end_time }}</td>
+
+                            <td class="px-4 py-3">
+                                <span class="px-2 py-1 rounded text-sm font-semibold
+                                    {% if booking.status == 'pending' %}bg-yellow-500 text-black{% endif %}
+                                    {% if booking.status == 'accepted' %}bg-green-500 text-white{% endif %}
+                                    {% if booking.status == 'rejected' %}bg-red-500 text-white{% endif %}
+                                    {% if booking.status == 'canceled' %}bg-gray-500 text-white{% endif %}
+                                ">
+                                    {{ booking.status|capitalize }}
+                                </span>
+                            </td>
+
+                            <td class="px-4 py-3">
+                                {{ booking.created_at|date('Y-m-d H:i') }}
+                            </td>
+
+                            <td class="px-4 py-3 flex gap-3">
+                                {% if booking.status == 'pending' %}
+                                    <!-- Accept -->
+                                    <form action="/CoachProV2/public/index.php?action=updateBooking" method="POST">
+                                        <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                        <input type="hidden" name="status" value="accepted">
+                                        <button class="text-green-400 hover:text-green-600">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                    </form>
+
+                                    <!-- Reject -->
+                                    <form action="/CoachProV2/public/index.php?action=updateBooking" method="POST">
+                                        <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                        <input type="hidden" name="status" value="rejected">
+                                        <button class="text-red-400 hover:text-red-600">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-gray-400">no action</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="px-4 py-6 text-center text-gray-400">
+                            No bookings found
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'layout/coach_footer.twig' %}

@@ -58,6 +58,7 @@ class CoachRepository {
                 $coach->getDescription(),
                 $coach->getExperienceYear(),
                 $coach->getCertifications(),
+                $coach->getPhoto(), 
                 $coach->getUserId()
             ]);
         }
@@ -65,11 +66,16 @@ class CoachRepository {
 
 
 
-    public function getCoachById(int $user_id) {
-        $stmt = $this->db->prepare("SELECT * FROM coach_profiles WHERE user_id = ?");
+    public function getCoachById(int $user_id)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT * FROM coach_profiles WHERE user_id = ?"
+        );
         $stmt->execute([$user_id]);
-        return $stmt->fetch();
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
 
 
     public function exists($user_id) {
@@ -89,13 +95,14 @@ class CoachRepository {
                 c.experience_years,
                 c.certifications,
                 c.photo,
-                GROUP_CONCAT(s.sport_name SEPARATOR ', ') AS sports
+                string_agg(s.sport_name, ', ') AS sports
             FROM coach_profiles c
             INNER JOIN users u ON c.user_id = u.id
             LEFT JOIN coach_sports cs ON cs.coach_profile_id = c.id
             LEFT JOIN sports s ON s.id = cs.sport_id
             WHERE u.role = 'coach'
-            GROUP BY c.id
+            GROUP BY 
+                c.id, u.username
         ");
 
         $stmt->execute();

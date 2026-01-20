@@ -1,0 +1,66 @@
+{% include 'layout/client_header.twig' %}
+
+<div class="min-h-screen bg-gray-100 py-10">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <h2 class="text-2xl font-bold mb-6">Coach Availability</h2>
+
+        {% if availability is empty %}
+            <div class="bg-white p-6 rounded-lg shadow text-center text-gray-500">
+                No availability found.
+            </div>
+        {% else %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for slot in availability %}
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
+
+                        <!-- Date -->
+                        <p class="text-sm text-gray-500 mb-2">
+                            {{ slot.date_avb|date('F d, Y') }}
+                        </p>
+
+                        <!-- Time -->
+                        <div class="text-lg font-semibold mb-4">
+                            {{ slot.start_time|slice(0, 5) }}
+                            -
+                            {{ slot.end_time|slice(0, 5) }}
+                        </div>
+
+                        <!-- Status -->
+                        <span class="inline-block mb-4 px-3 py-1 rounded-full text-sm font-medium
+                            {% if slot.status == 'available' %}
+                                bg-green-100 text-green-700
+                            {% else %}
+                                bg-red-100 text-red-700
+                            {% endif %}
+                        ">
+                            {{ slot.status|capitalize }}
+                        </span>
+
+                        <!-- Action -->
+                        {% if slot.status == 'available' %}
+                            <form action="/CoachProV2/public/index.php?action=book" method="POST">
+                                <input type="hidden" name="availability_id" value="{{ slot.id }}">
+                                <input type="hidden" name="coach_id" value="{{ slot.coach_id }}">
+                                <button
+                                    class="block w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                                    Book Now
+                                </button>
+                            </form>
+                        {% else %}
+                            <button disabled
+                                class="block w-full mt-4 bg-gray-300 text-gray-600 py-2 rounded-lg cursor-not-allowed">
+                                Already Booked
+                            </button>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% include 'layout/client_footer.twig' %}
+

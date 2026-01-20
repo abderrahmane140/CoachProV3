@@ -1,0 +1,72 @@
+{% include 'layout/coach_header.twig' %}
+
+<div class="flex-1 bg-gray-900 px-6 py-8 text-white">
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-3xl font-bold text-white">Profile</h1>
+    </div>
+
+    <div class="flex items-center justify-center">
+        <form action="/CoachProV3/profile"
+              method="POST"
+              enctype="multipart/form-data"
+              class="space-y-6 w-full max-w-2xl p-8 bg-gray-800 rounded-lg shadow-lg">
+
+            <div class="flex items-center justify-center">
+                <img
+                    src="/CoachProV3/uploads/{{ profileData.photo ?? 'https://thumbs.dreamstime.com/b/default-avatar-profile-flat-icon-social-media-user-vector-portrait-unknown-human-image-default-avatar-profile-flat-icon-184330869.jpg' }}"
+                    alt="Profile Photo"
+                    class="rounded-full w-20 h-20">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block text-sm font-medium">Description</label>
+                <textarea
+                    name="description"
+                    rows="4"
+                    class="block w-full rounded-md border px-3 py-2 text-black text-sm">
+                    {{ profileData.description|default('') }}
+                </textarea>
+            </div>
+
+            <!-- Experience -->
+            <div>
+                <label class="block text-sm font-medium">Experience Years</label>
+                <input
+                    type="number"
+                    name="experience_years"
+                    min="1"
+                    required
+                    value="{{ profileData.experience_years|default('') }}"
+                    class="block w-full rounded-md border px-3 py-2 text-black text-sm">
+            </div>
+
+            <!-- Certifications -->
+            <div>
+                <label class="block text-sm font-medium">Certifications</label>
+                <input
+                    type="text"
+                    name="certifications"
+                    value="{{ profileData.certifications|default('') }}"
+                    class="block w-full rounded-md border px-3 py-2 text-black text-sm">
+            </div>
+
+            <!-- Photo -->
+            <div>
+                <label class="block text-sm font-medium">Upload Photo</label>
+                <input
+                    type="file"
+                    name="photo"
+                    class="block w-full rounded-md border text-sm">
+            </div>
+
+            <button
+                type="submit"
+                class="w-full rounded-md bg-blue-600 px-4 py-2 text-white font-semibold">
+                Save Profile
+            </button>
+        </form>
+    </div>
+</div>
+
+{% include 'layout/coach_footer.twig' %}

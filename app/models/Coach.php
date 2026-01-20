@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . "/User.php";
 
 class Coach extends User{
     private int $user_id;
@@ -8,14 +9,20 @@ class Coach extends User{
     private ?string $photo;
 
 
-    public function __construct(string $description, int $user_id, int $experience_years, string $certifications, string $photo)
-    {
+    public function __construct(
+        string $description,
+        int $user_id,
+        int $experience_years,
+        string $certifications,
+        ?string $photo  
+    ) {
         $this->description = $description;
         $this->user_id = $user_id;
         $this->experience_years = $experience_years;
         $this->certifications = $certifications;
         $this->photo = $photo;
     }
+
 
 
     public function getDescription(){

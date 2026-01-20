@@ -25,7 +25,7 @@
       Create an account
     </h2>
 
-    <form action="/CoachProV2/public/index.php?action=register" method="POST" class="space-y-6">
+    <form action="/CoachProV3/register" method="POST" class="space-y-6">
 
       <!-- Username -->
       <div>

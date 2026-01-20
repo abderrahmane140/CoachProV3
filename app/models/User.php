@@ -1,5 +1,6 @@
 <?php 
 
+
 abstract class User{
 
     protected $id;
@@ -9,12 +10,12 @@ abstract class User{
     protected string $role;
 
 
-    public function __construct(string $username, string $email, string $password, string $role)
+    public function __construct(string $username, string $email, string $role,string $password)
     {
         $this->username = $username;
         $this->email = $email;
-        $this->password = $password;
         $this->role = $role;
+        $this->password = $password;
     }
 
 

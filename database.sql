@@ -124,3 +124,7 @@ INSERT INTO bookings (athlete_id, coach_id, availability_id, status) VALUES
 (15, 12, 8, 'rejected');   -- Yassine booked Mike
 
 
+
+
+-- sudo -u postgres psql
+-- \c coachprov3
